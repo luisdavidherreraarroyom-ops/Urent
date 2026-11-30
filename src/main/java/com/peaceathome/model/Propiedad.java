@@ -5,6 +5,8 @@ import java.math.BigDecimal;
 public class Propiedad {
     private int idPropiedad;
     private int idAgente;
+    private Integer idUniversidad;
+    private String nombreUniversidad;
     private String direccion;
     private BigDecimal precio;
     private String estado;
@@ -28,6 +30,12 @@ public class Propiedad {
 
     public int getIdAgente() { return idAgente; }
     public void setIdAgente(int idAgente) { this.idAgente = idAgente; }
+
+    public Integer getIdUniversidad() { return idUniversidad; }
+    public void setIdUniversidad(Integer idUniversidad) { this.idUniversidad = idUniversidad; }
+
+    public String getNombreUniversidad() { return nombreUniversidad; }
+    public void setNombreUniversidad(String nombreUniversidad) { this.nombreUniversidad = nombreUniversidad; }
 
     public String getDireccion() { return direccion; }
     public void setDireccion(String direccion) { this.direccion = direccion; }

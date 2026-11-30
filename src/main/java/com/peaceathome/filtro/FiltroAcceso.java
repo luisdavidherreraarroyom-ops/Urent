@@ -19,20 +19,20 @@ import javax.servlet.http.HttpSession;
  * - El administrador puede entrar a todas las páginas protegidas.
  * Para proteger una página nueva, agrégala a urlPatterns y a rolRequerido().
  */
-@WebFilter(urlPatterns = {"/dashboard.jsp", "/panel-vendedor.jsp", "/panel-admin.jsp"})
+@WebFilter(urlPatterns = {"/dashboard.jsp", "/panel-vendedor.jsp", "/panel-admin.jsp", "/publicar.jsp", "/panelVendedor"})
 public class FiltroAcceso implements Filter {
 
     /** Página de inicio de cada rol (ruta relativa a la aplicación). */
     public static String inicioPorRol(String rol) {
         if ("estudiante".equals(rol)) return "dashboard.jsp";
-        if ("vendedor".equals(rol)) return "panel-vendedor.jsp";
+        if ("vendedor".equals(rol)) return "panelVendedor";
         if ("administrador".equals(rol)) return "panel-admin.jsp";
         return "index.html?error=sin_permiso";
     }
 
     /** Rol que exige cada página protegida. */
     private static String rolRequerido(String ruta) {
-        if (ruta.endsWith("/panel-vendedor.jsp")) return "vendedor";
+        if (ruta.endsWith("/panel-vendedor.jsp") || ruta.endsWith("/publicar.jsp") || ruta.endsWith("/panelVendedor")) return "vendedor";
         if (ruta.endsWith("/panel-admin.jsp")) return "administrador";
         return "estudiante"; // dashboard.jsp
     }
