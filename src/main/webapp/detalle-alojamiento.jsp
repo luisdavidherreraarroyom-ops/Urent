@@ -86,7 +86,17 @@
             </div>
         </div>
 
-        <a href="dashboard.jsp" class="btn-back">&larr; Volver al listado</a>
+        <c:choose>
+            <c:when test="${sessionScope.rol eq 'administrador'}">
+                <a href="panelAdmin" class="btn-back">&larr; Volver al listado</a>
+            </c:when>
+            <c:when test="${sessionScope.rol eq 'vendedor'}">
+                <a href="panelVendedor" class="btn-back">&larr; Volver al listado</a>
+            </c:when>
+            <c:otherwise>
+                <a href="dashboard.jsp" class="btn-back">&larr; Volver al listado</a>
+            </c:otherwise>
+        </c:choose>
     </div>
 
 </body>

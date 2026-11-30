@@ -181,8 +181,6 @@ public class PropiedadDAO {
 
     /**
      * Obtiene todas las propiedades publicadas por un agente específico.
-     * @param idAgente ID del agente.
-     * @return Lista de propiedades del agente.
      */
     public List<Propiedad> listarPorAgente(int idAgente) {
         List<Propiedad> propiedades = new ArrayList<>();
@@ -232,6 +230,39 @@ public class PropiedadDAO {
             }
         } catch (SQLException e) {
             System.err.println("❌ Error al listar las propiedades.");
+            e.printStackTrace();
+        }
+
+        return propiedades;
+    }
+
+    /**
+     * Lista todas las propiedades con los datos del propietario (para el panel de administración).
+     */
+    public List<Propiedad> listarTodasConPropietario() {
+        List<Propiedad> propiedades = new ArrayList<>();
+        String sql = "SELECT p.id_propiedad, p.id_agente, p.id_universidad, u.nombre AS nombre_universidad, "
+                   + "p.direccion, p.precio, p.estado, p.descripcion, p.tipo, "
+                   + "us.nombre AS nombre_agente, us.correo AS correo_agente "
+                   + "FROM dbo.Propiedad p "
+                   + "LEFT JOIN dbo.Universidad u ON p.id_universidad = u.id_universidad "
+                   + "INNER JOIN dbo.Agente a ON p.id_agente = a.id_agente "
+                   + "INNER JOIN dbo.Usuario us ON a.id_usuario = us.id_usuario "
+                   + "ORDER BY p.id_propiedad DESC";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return propiedades;
+            try (PreparedStatement ps = con.prepareStatement(sql);
+                 ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Propiedad p = mapearPropiedad(rs);
+                    p.setNombreAgente(rs.getString("nombre_agente"));
+                    p.setCorreoAgente(rs.getString("correo_agente"));
+                    propiedades.add(p);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al listar todas las propiedades para administrador.");
             e.printStackTrace();
         }
 
@@ -327,7 +358,6 @@ public class PropiedadDAO {
 
     /**
      * Actualiza el estado de una propiedad verificando que pertenezca al agente.
-     * @return true si se actualizó correctamente, false en caso contrario.
      */
     public boolean actualizarEstado(int idPropiedad, int idAgente, String nuevoEstado) {
         String sql = "UPDATE dbo.Propiedad SET estado = ? WHERE id_propiedad = ? AND id_agente = ?";
@@ -342,6 +372,45 @@ public class PropiedadDAO {
             }
         } catch (SQLException e) {
             System.err.println("❌ Error al actualizar el estado de la propiedad.");
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    /**
+     * Cambia el estado de cualquier propiedad por acción de moderación del administrador.
+     */
+    public boolean actualizarEstadoAdmin(int idPropiedad, String nuevoEstado) {
+        String sql = "UPDATE dbo.Propiedad SET estado = ? WHERE id_propiedad = ?";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return false;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, nuevoEstado);
+                ps.setInt(2, idPropiedad);
+                return ps.executeUpdate() > 0;
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al actualizar el estado desde administrador.");
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    /**
+     * Elimina definitivamente una propiedad por moderación del administrador.
+     */
+    public boolean eliminarPorAdmin(int idPropiedad) {
+        String sql = "DELETE FROM dbo.Propiedad WHERE id_propiedad = ?";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return false;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setInt(1, idPropiedad);
+                return ps.executeUpdate() > 0;
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al eliminar propiedad desde administrador.");
             e.printStackTrace();
         }
         return false;

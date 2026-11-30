@@ -1,25 +1,145 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Urent - Panel de administrador</title>
+    <title>Urent - Panel de Administrador</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f4f7f6; padding: 1rem; }
-        .tarjeta { background: #ffffff; padding: 2.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 480px; text-align: center; }
-        .tarjeta h1 { color: #2c3e50; font-size: 1.5rem; margin-bottom: 0.75rem; }
-        .tarjeta p { color: #555; line-height: 1.6; margin-bottom: 1.5rem; }
-        .btn-salir { display: inline-block; padding: 0.6rem 1.2rem; background-color: #dc3545; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; }
-        .btn-salir:hover { background-color: #bd2130; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; min-height: 100vh; }
+        .navbar { background-color: #ffffff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+        .navbar h1 { color: #2c3e50; font-size: 1.4rem; }
+        .user-nav { display: flex; align-items: center; gap: 15px; }
+        .user-email { color: #007bff; font-weight: 600; }
+        .btn-logout { padding: 0.5rem 1rem; background-color: #dc3545; color: white; text-decoration: none; border-radius: 6px; font-size: 0.9rem; font-weight: bold; }
+        .btn-logout:hover { background-color: #bd2130; }
+        .container { max-width: 1200px; margin: 2.5rem auto; padding: 0 1.5rem; }
+        .header-card { background: #ffffff; padding: 1.75rem 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); margin-bottom: 1.5rem; }
+        .header-card h2 { color: #2c3e50; margin-bottom: 0.4rem; }
+        .header-card p { color: #666; }
+        .section-card { background: #ffffff; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); overflow-x: auto; }
+        .section-card h3 { color: #2c3e50; margin-bottom: 1rem; }
+        .alert-success { background-color: #d4edda; color: #155724; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }
+        .alert-error { background-color: #f8d7da; color: #721c24; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #eee; vertical-align: middle; }
+        th { color: #888; font-size: 0.85rem; text-transform: uppercase; }
+        .badge { padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-block; }
+        .badge-disponible { background-color: #e8f5e9; color: #1b5e20; }
+        .badge-arrendado { background-color: #fff3e0; color: #e65100; }
+        .badge-retirado { background-color: #fdecea; color: #b71c1c; }
+        .acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-sm { padding: 0.35rem 0.7rem; border: none; border-radius: 5px; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-ver { background-color: #17a2b8; color: white; }
+        .btn-ver:hover { background-color: #138496; }
+        .btn-retirar { background-color: #ffc107; color: #212529; }
+        .btn-retirar:hover { background-color: #e0a800; }
+        .btn-activar { background-color: #28a745; color: white; }
+        .btn-activar:hover { background-color: #218838; }
+        .btn-eliminar { background-color: #dc3545; color: white; }
+        .btn-eliminar:hover { background-color: #c82333; }
+        .empty-msg { text-align: center; color: #888; padding: 2rem; }
     </style>
 </head>
 <body>
-    <div class="tarjeta">
-        <h1>Panel de administrador</h1>
-        <p>Estamos construyendo esta sección. Pronto podrás administrar usuarios, propiedades y universidades.</p>
-        <a class="btn-salir" href="logout">Cerrar Sesión</a>
-    </div>
+
+    <header class="navbar">
+        <h1>Urent - Administración</h1>
+        <div class="user-nav">
+            <span class="user-email"><c:out value="${sessionScope.usuario}"/></span>
+            <a href="logout" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="header-card">
+            <h2>Moderación de Alojamientos</h2>
+            <p>Supervisa todas las publicaciones registradas en la plataforma, cambia su visibilidad o elimina anuncios indebidos.</p>
+        </section>
+
+        <section class="section-card">
+            <h3>Listado Global de Publicaciones</h3>
+
+            <c:if test="${param.exito eq 'accion_realizada'}">
+                <div class="alert-success">La acción de moderación se ejecutó correctamente.</div>
+            </c:if>
+            <c:if test="${not empty param.error}">
+                <div class="alert-error">No se pudo completar la acción. Verifica si el alojamiento tiene registros asociados.</div>
+            </c:if>
+
+            <c:choose>
+                <c:when test="${empty propiedades}">
+                    <p class="empty-msg">No hay alojamientos registrados en el sistema.</p>
+                </c:when>
+                <c:otherwise>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Propietario</th>
+                                <th>Tipo</th>
+                                <th>Dirección</th>
+                                <th>Universidad</th>
+                                <th>Precio (COP)</th>
+                                <th>Estado</th>
+                                <th>Moderación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <c:forEach var="p" items="${propiedades}">
+                                <tr>
+                                    <td><c:out value="${p.idPropiedad}"/></td>
+                                    <td>
+                                        <strong><c:out value="${p.nombreAgente}"/></strong><br>
+                                        <small style="color: #666;"><c:out value="${p.correoAgente}"/></small>
+                                    </td>
+                                    <td><c:out value="${p.tipo}"/></td>
+                                    <td><c:out value="${p.direccion}"/></td>
+                                    <td><c:out value="${p.nombreUniversidad != null ? p.nombreUniversidad : 'Ninguna'}"/></td>
+                                    <td>$<c:out value="${p.precio}"/></td>
+                                    <td>
+                                        <span class="badge ${p.estado eq 'Disponible' ? 'badge-disponible' : (p.estado eq 'Arrendado' ? 'badge-arrendado' : 'badge-retirado')}">
+                                            <c:out value="${p.estado}"/>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="acciones">
+                                            <a href="detalleAlojamiento?id=${p.idPropiedad}" class="btn-sm btn-ver">Ver</a>
+
+                                            <c:choose>
+                                                <c:when test="${p.estado ne 'Retirado'}">
+                                                    <form method="post" action="panelAdmin" style="display:inline;">
+                                                        <input type="hidden" name="idPropiedad" value="${p.idPropiedad}">
+                                                        <input type="hidden" name="accion" value="retirar">
+                                                        <button type="submit" class="btn-sm btn-retirar">Retirar</button>
+                                                    </form>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <form method="post" action="panelAdmin" style="display:inline;">
+                                                        <input type="hidden" name="idPropiedad" value="${p.idPropiedad}">
+                                                        <input type="hidden" name="accion" value="activar">
+                                                        <button type="submit" class="btn-sm btn-activar">Reactivar</button>
+                                                    </form>
+                                                </c:otherwise>
+                                            </c:choose>
+
+                                            <form method="post" action="panelAdmin" style="display:inline;" onsubmit="return confirm('¿Estás seguro de eliminar definitivamente este alojamiento?');">
+                                                <input type="hidden" name="idPropiedad" value="${p.idPropiedad}">
+                                                <input type="hidden" name="accion" value="eliminar">
+                                                <button type="submit" class="btn-sm btn-eliminar">Eliminar</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                </c:otherwise>
+            </c:choose>
+        </section>
+    </main>
+
 </body>
 </html>
