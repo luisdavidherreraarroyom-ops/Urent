@@ -15,7 +15,9 @@
         .btn-primary:hover { background-color: #0056b3; }
         .btn-danger { background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; width: 100%; box-sizing: border-box; }
         .btn-danger:hover { background-color: #bd2130; }
-        .btn-action { padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; color: white; margin-right: 5px; }
+        .btn-action { padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; color: white; text-decoration: none; display: inline-block; }
+        .btn-edit { background-color: #007bff; }
+        .btn-edit:hover { background-color: #0056b3; }
         .btn-warning { background-color: #ffc107; color: #212529; }
         .btn-warning:hover { background-color: #e0a800; }
         .btn-secondary-action { background-color: #6c757d; }
@@ -25,7 +27,7 @@
         table { width: 100%; border-collapse: collapse; margin-top: 15px; }
         th, td { padding: 12px; border-bottom: 1px solid #dee2e6; text-align: left; font-size: 14px; }
         th { background-color: #f1f3f5; color: #333; }
-        .actions-cell { display: flex; gap: 5px; }
+        .actions-cell { display: flex; gap: 5px; flex-wrap: wrap; }
     </style>
 </head>
 <body>
@@ -36,6 +38,9 @@
 
         <c:if test="${param.exito eq 'publicado'}">
             <div class="alert-success">¡Alojamiento publicado con éxito!</div>
+        </c:if>
+        <c:if test="${param.exito eq 'editado'}">
+            <div class="alert-success">¡Alojamiento actualizado con éxito!</div>
         </c:if>
         <c:if test="${param.exito eq 'estado_actualizado'}">
             <div class="alert-success">¡Estado del alojamiento actualizado con éxito!</div>
@@ -78,6 +83,7 @@
                                 <td><c:out value="${p.estado}"/></td>
                                 <td><c:out value="${p.nombreUniversidad != null ? p.nombreUniversidad : 'Ninguna'}"/></td>
                                 <td class="actions-cell">
+                                    <a href="editarAlojamiento?id=${p.idPropiedad}" class="btn-action btn-edit">Editar</a>
                                     <form action="cambiarEstadoPropiedad" method="post" style="display:inline;">
                                         <input type="hidden" name="idPropiedad" value="${p.idPropiedad}">
                                         <c:choose>
@@ -87,7 +93,7 @@
                                             </c:when>
                                             <c:otherwise>
                                                 <input type="hidden" name="estado" value="Disponible">
-                                                <button type="submit" class="btn-action btn-primary">Disponible</button>
+                                                <button type="submit" class="btn-action btn-primary" style="margin-bottom: 0; width: auto; padding: 6px 12px; font-size: 12px;">Disponible</button>
                                             </c:otherwise>
                                         </c:choose>
                                     </form>

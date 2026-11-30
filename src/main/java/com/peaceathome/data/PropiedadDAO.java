@@ -86,6 +86,66 @@ public class PropiedadDAO {
     }
 
     /**
+     * Obtiene una propiedad por su ID asegurando que pertenezca al agente.
+     */
+    public Propiedad buscarPorIdYAgente(int idPropiedad, int idAgente) {
+        String sql = "SELECT p.id_propiedad, p.id_agente, p.id_universidad, u.nombre AS nombre_universidad, "
+                   + "p.direccion, p.precio, p.estado, p.descripcion, p.tipo "
+                   + "FROM dbo.Propiedad p "
+                   + "LEFT JOIN dbo.Universidad u ON p.id_universidad = u.id_universidad "
+                   + "WHERE p.id_propiedad = ? AND p.id_agente = ?";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return null;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setInt(1, idPropiedad);
+                ps.setInt(2, idAgente);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return mapearPropiedad(rs);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al buscar la propiedad por ID y agente.");
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    /**
+     * Actualiza los datos de una propiedad verificando que pertenezca al agente.
+     * @return true si se actualizó correctamente, false en caso contrario.
+     */
+    public boolean actualizar(Propiedad p) {
+        String sql = "UPDATE dbo.Propiedad SET id_universidad = ?, direccion = ?, precio = ?, descripcion = ?, tipo = ? "
+                   + "WHERE id_propiedad = ? AND id_agente = ?";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return false;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                if (p.getIdUniversidad() != null) {
+                    ps.setInt(1, p.getIdUniversidad());
+                } else {
+                    ps.setNull(1, Types.INTEGER);
+                }
+                ps.setString(2, p.getDireccion());
+                ps.setBigDecimal(3, p.getPrecio());
+                ps.setString(4, p.getDescripcion());
+                ps.setString(5, p.getTipo());
+                ps.setInt(6, p.getIdPropiedad());
+                ps.setInt(7, p.getIdAgente());
+
+                return ps.executeUpdate() > 0;
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al actualizar la propiedad.");
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    /**
      * Obtiene todas las propiedades publicadas por un agente específico.
      * @param idAgente ID del agente.
      * @return Lista de propiedades del agente.
