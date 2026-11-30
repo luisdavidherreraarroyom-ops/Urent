@@ -227,9 +227,9 @@ public class PropiedadDAO {
     }
 
     /**
-     * Busca propiedades aplicando filtros opcionales.
+     * Busca propiedades aplicando filtros opcionales (tipo, precios, estado, universidad).
      */
-    public List<Propiedad> buscarConFiltros(String tipo, BigDecimal precioMin, BigDecimal precioMax, String estado) {
+    public List<Propiedad> buscarConFiltros(String tipo, BigDecimal precioMin, BigDecimal precioMax, String estado, Integer idUniversidad) {
         List<Propiedad> propiedades = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(
@@ -252,6 +252,9 @@ public class PropiedadDAO {
         if (estado != null && !estado.isEmpty()) {
             sql.append(" AND p.estado = ?");
         }
+        if (idUniversidad != null) {
+            sql.append(" AND p.id_universidad = ?");
+        }
         sql.append(" ORDER BY p.id_propiedad DESC");
 
         try (Connection con = Conexion.conectar()) {
@@ -269,6 +272,9 @@ public class PropiedadDAO {
                 }
                 if (estado != null && !estado.isEmpty()) {
                     ps.setString(index++, estado);
+                }
+                if (idUniversidad != null) {
+                    ps.setInt(index++, idUniversidad);
                 }
 
                 try (ResultSet rs = ps.executeQuery()) {
