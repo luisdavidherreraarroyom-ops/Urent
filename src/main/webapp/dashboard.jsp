@@ -93,6 +93,9 @@
         .btn-filtrar:hover { background-color: #0056b3; }
         .btn-limpiar { padding: 0.6rem 1.2rem; background-color: #eee; color: #555; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
         .btn-limpiar:hover { background-color: #ddd; }
+        .btn-detalle { padding: 0.4rem 0.8rem; background-color: #17a2b8; color: white; text-decoration: none; border-radius: 5px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+        .btn-detalle:hover { background-color: #138496; }
+        .alert-error { background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #eee; }
         th { color: #888; font-size: 0.85rem; text-transform: uppercase; }
@@ -129,6 +132,10 @@
 
         <section class="propiedades-section">
             <h3>Buscador de Alojamientos</h3>
+
+            <c:if test="${param.error eq 'no_encontrado'}">
+                <div class="alert-error">El alojamiento seleccionado no existe o no está disponible.</div>
+            </c:if>
 
             <form method="get" action="dashboard.jsp" class="filtros">
                 <div class="filtro-grupo">
@@ -190,6 +197,7 @@
                                 <th>Universidad</th>
                                 <th>Precio (COP)</th>
                                 <th>Estado</th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -203,6 +211,9 @@
                                         <span class="badge ${p.estado eq 'Disponible' ? 'badge-disponible' : (p.estado eq 'Arrendado' ? 'badge-arrendado' : 'badge-retirado')}">
                                             <c:out value="${p.estado}"/>
                                         </span>
+                                    </td>
+                                    <td>
+                                        <a href="detalleAlojamiento?id=${p.idPropiedad}" class="btn-detalle">Ver detalle</a>
                                     </td>
                                 </tr>
                             </c:forEach>

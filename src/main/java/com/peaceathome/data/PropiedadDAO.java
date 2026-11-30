@@ -114,6 +114,40 @@ public class PropiedadDAO {
     }
 
     /**
+     * Obtiene el detalle completo de una propiedad junto con la información de contacto del propietario.
+     */
+    public Propiedad buscarDetallePorId(int idPropiedad) {
+        String sql = "SELECT p.id_propiedad, p.id_agente, p.id_universidad, u.nombre AS nombre_universidad, "
+                   + "p.direccion, p.precio, p.estado, p.descripcion, p.tipo, "
+                   + "us.nombre AS nombre_agente, us.correo AS correo_agente, us.telefono AS telefono_agente "
+                   + "FROM dbo.Propiedad p "
+                   + "LEFT JOIN dbo.Universidad u ON p.id_universidad = u.id_universidad "
+                   + "INNER JOIN dbo.Agente a ON p.id_agente = a.id_agente "
+                   + "INNER JOIN dbo.Usuario us ON a.id_usuario = us.id_usuario "
+                   + "WHERE p.id_propiedad = ?";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return null;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setInt(1, idPropiedad);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        Propiedad p = mapearPropiedad(rs);
+                        p.setNombreAgente(rs.getString("nombre_agente"));
+                        p.setCorreoAgente(rs.getString("correo_agente"));
+                        p.setTelefonoAgente(rs.getString("telefono_agente"));
+                        return p;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al buscar el detalle de la propiedad.");
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    /**
      * Actualiza los datos de una propiedad verificando que pertenezca al agente.
      * @return true si se actualizó correctamente, false en caso contrario.
      */

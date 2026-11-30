@@ -13,6 +13,11 @@ public class Propiedad {
     private String descripcion;
     private String tipo;
 
+    // Datos de contacto del propietario/agente (para vista de detalle)
+    private String nombreAgente;
+    private String correoAgente;
+    private String telefonoAgente;
+
     public Propiedad() {}
 
     public Propiedad(int idPropiedad, int idAgente, String direccion, BigDecimal precio, String estado, String descripcion, String tipo) {
@@ -51,4 +56,13 @@ public class Propiedad {
 
     public String getTipo() { return tipo; }
     public void setTipo(String tipo) { this.tipo = tipo; }
+
+    public String getNombreAgente() { return nombreAgente; }
+    public void setNombreAgente(String nombreAgente) { this.nombreAgente = nombreAgente; }
+
+    public String getCorreoAgente() { return correoAgente; }
+    public void setCorreoAgente(String correoAgente) { this.correoAgente = correoAgente; }
+
+    public String getTelefonoAgente() { return telefonoAgente; }
+    public void setTelefonoAgente(String telefonoAgente) { this.telefonoAgente = telefonoAgente; }
 }
