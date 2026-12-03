@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Urent - Panel de propietario</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: center; flex-direction: column; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1b1f4b url('/Urent/images/fondo-urent.png') center / cover no-repeat fixed; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: center; flex-direction: column; }
         .card { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 900px; margin-bottom: 20px; }
         h2 { margin-top: 0; color: #333; font-size: 24px; text-align: center; }
         p { color: #555; text-align: center; margin-bottom: 25px; }
