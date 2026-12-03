@@ -8,7 +8,7 @@
     <title>Urent - Panel de Administrador</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f7f6; color: #333; min-height: 100vh; }
+        body { background: #1b1f4b url('/Urent/images/fondo-urent.png') center / cover no-repeat fixed; color: #333; min-height: 100vh; }
         .navbar { background-color: #ffffff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
         .navbar h1 { color: #2c3e50; font-size: 1.4rem; }
         .user-nav { display: flex; align-items: center; gap: 15px; }
