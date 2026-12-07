@@ -80,7 +80,7 @@
             <button type="submit" class="btn-primary">Publicar alojamiento</button>
         </form>
 
-        <a href="panel-vendedor.jsp" class="btn-back">← Volver al panel de vendedor</a>
+        <a href="panelVendedor" class="btn-back">← Volver al panel de vendedor</a>
     </div>
 
 </body>
