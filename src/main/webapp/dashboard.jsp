@@ -75,6 +75,8 @@
         .user-email { color: #007bff; font-weight: 600; }
         .btn-logout { padding: 0.5rem 1rem; background-color: #dc3545; color: white; text-decoration: none; border-radius: 6px; font-size: 0.9rem; font-weight: bold; }
         .btn-logout:hover { background-color: #bd2130; }
+        .btn-test { padding: 0.5rem 1rem; background-color: #28a745; color: white; text-decoration: none; border-radius: 6px; font-size: 0.9rem; font-weight: bold; }
+        .btn-test:hover { background-color: #218838; }
         .container { max-width: 1100px; margin: 2.5rem auto; padding: 0 1.5rem; }
         .welcome-card { background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); margin-bottom: 2rem; }
         .welcome-card h2 { color: #2c3e50; margin-bottom: 0.5rem; }
@@ -113,6 +115,7 @@
         <h1>Urent - Panel Estudiante</h1>
         <div class="user-nav">
             <span class="user-email"><c:out value="${sessionScope.usuario}"/></span>
+            <a href="test-convivencia" class="btn-test">Test de Convivencia</a>
             <a href="logout" class="btn-logout">Cerrar Sesión</a>
         </div>
     </header>

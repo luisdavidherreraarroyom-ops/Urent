@@ -1,6 +1,7 @@
 package com.peaceathome.filtro;
 
 import java.io.IOException;
+
 import javax.servlet.Filter;
 import javax.servlet.FilterChain;
 import javax.servlet.FilterConfig;
@@ -19,7 +20,7 @@ import javax.servlet.http.HttpSession;
  * - El administrador puede entrar a todas las páginas protegidas.
  * Para proteger una página nueva, agrégala a urlPatterns y a rolRequerido().
  */
-@WebFilter(urlPatterns = {"/dashboard.jsp", "/panel-vendedor.jsp", "/panel-admin.jsp", "/publicar.jsp", "/panelVendedor", "/panelAdmin"})
+@WebFilter(urlPatterns = {"/dashboard.jsp", "/panel-vendedor.jsp", "/panel-admin.jsp", "/publicar.jsp", "/panelVendedor", "/panelAdmin", "/test-convivencia", "/test-convivencia.jsp"})
 public class FiltroAcceso implements Filter {
 
     /** Página de inicio de cada rol (ruta relativa a la aplicación). */
