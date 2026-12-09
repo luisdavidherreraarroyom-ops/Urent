@@ -1,8 +1,5 @@
 package com.peaceathome.data;
 
-import com.peaceathome.conexion.Conexion;
-import com.peaceathome.model.Propiedad;
-
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,6 +8,9 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.peaceathome.conexion.Conexion;
+import com.peaceathome.model.Propiedad;
 
 public class PropiedadDAO {
 
@@ -288,6 +288,29 @@ public class PropiedadDAO {
             e.printStackTrace();
         }
 
+        return 0;
+    }
+
+    /**
+     * Cuenta cuántas propiedades hay en un estado específico (Disponible, Arrendado, Retirado).
+     */
+    public int contarPorEstado(String estado) {
+        String sql = "SELECT COUNT(*) AS total FROM dbo.Propiedad WHERE estado = ?";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return 0;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, estado);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return rs.getInt("total");
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al contar propiedades por estado.");
+            e.printStackTrace();
+        }
         return 0;
     }
 

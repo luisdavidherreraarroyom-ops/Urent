@@ -296,4 +296,25 @@ public class UsuarioDAO {
         return false;
     }
 
+   /**
+     * Cuenta cuántos usuarios hay registrados en la plataforma.
+     */
+    public int contarTotal() {
+        String sql = "SELECT COUNT(*) AS total FROM dbo.Usuario";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return 0;
+            try (PreparedStatement ps = con.prepareStatement(sql);
+                 ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("total");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al contar usuarios.");
+            e.printStackTrace();
+        }
+        return 0;
+    } 
+
 }

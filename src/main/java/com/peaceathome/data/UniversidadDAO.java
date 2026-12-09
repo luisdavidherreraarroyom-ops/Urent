@@ -1,14 +1,14 @@
 package com.peaceathome.data;
 
-import com.peaceathome.conexion.Conexion;
-import com.peaceathome.model.Universidad;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.peaceathome.conexion.Conexion;
+import com.peaceathome.model.Universidad;
 
 public class UniversidadDAO {
 
@@ -68,4 +68,23 @@ public class UniversidadDAO {
 
         return null;
     }
+
+    public int contarActivas() {
+    String sql = "SELECT COUNT(*) AS total FROM dbo.Universidad WHERE activa = 1";
+
+    try (Connection con = Conexion.conectar()) {
+        if (con == null) return 0;
+        try (PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt("total");
+            }
+        }
+    } catch (SQLException e) {
+        System.err.println("❌ Error al contar universidades activas.");
+        e.printStackTrace();
+    }
+    return 0;
+    }
+    
 }

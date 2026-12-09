@@ -1,10 +1,8 @@
 package com.peaceathome.servlet;
 
-import com.peaceathome.data.PropiedadDAO;
-import com.peaceathome.model.Propiedad;
-
 import java.io.IOException;
 import java.util.List;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -12,10 +10,17 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import com.peaceathome.data.PropiedadDAO;
+import com.peaceathome.data.UniversidadDAO;
+import com.peaceathome.data.UsuarioDAO;
+import com.peaceathome.model.Propiedad;
+
 @WebServlet("/panelAdmin")
 public class PanelAdminServlet extends HttpServlet {
 
     private final PropiedadDAO propiedadDAO = new PropiedadDAO();
+    private final UsuarioDAO usuarioDAO = new UsuarioDAO();
+    private final UniversidadDAO universidadDAO = new UniversidadDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -28,6 +33,11 @@ public class PanelAdminServlet extends HttpServlet {
 
         List<Propiedad> propiedades = propiedadDAO.listarTodasConPropietario();
         request.setAttribute("propiedades", propiedades);
+        request.setAttribute("totalUsuarios", usuarioDAO.contarTotal());
+        request.setAttribute("totalPropiedades", propiedadDAO.contarTotal());
+        request.setAttribute("propiedadesDisponibles", propiedadDAO.contarPorEstado("Disponible"));
+        request.setAttribute("propiedadesArrendadas", propiedadDAO.contarPorEstado("Arrendado"));
+        request.setAttribute("totalUniversidades", universidadDAO.contarActivas());
         request.getRequestDispatcher("/panel-admin.jsp").forward(request, response);
     }
 

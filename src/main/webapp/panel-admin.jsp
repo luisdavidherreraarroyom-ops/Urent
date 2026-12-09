@@ -19,6 +19,13 @@
         .header-card { background: #ffffff; padding: 1.75rem 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); margin-bottom: 1.5rem; }
         .header-card h2 { color: #2c3e50; margin-bottom: 0.4rem; }
         .header-card p { color: #666; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+        .stat-card { background: #ffffff; padding: 1.35rem 1.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); border-left: 5px solid #007bff; }
+        .stat-card.green { border-left-color: #28a745; }
+        .stat-card.orange { border-left-color: #fd7e14; }   
+        .stat-card.purple { border-left-color: #6f42c1; }
+        .stat-card h4 { font-size: 0.85rem; color: #666; text-transform: uppercase; margin-bottom: 0.4   5rem; }
+        .stat-card .stat-value { font-size: 1.85rem; font-weight: bold; color: #2c3e50; }
         .section-card { background: #ffffff; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); overflow-x: auto; }
         .section-card h3 { color: #2c3e50; margin-bottom: 1rem; }
         .alert-success { background-color: #d4edda; color: #155724; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }
@@ -57,6 +64,25 @@
         <section class="header-card">
             <h2>Moderación de Alojamientos</h2>
             <p>Supervisa todas las publicaciones registradas en la plataforma, cambia su visibilidad o elimina anuncios indebidos.</p>
+        </section>
+
+        <section class="stats-grid">
+            <iv class="stat-card">
+                <h4>Usuarios Registrados</h4>
+                <div class="stat-value"><c:out value="${totalUsuarios}"/></div>
+            </iv>   
+            <div class="stat-card green">
+                <h4>Alojamientos Disponibles</h4>
+                <div class="stat-value"><c:out value="${propiedadesDisponibles}"/></div>
+            </div>
+            <div class="stat-card orange">
+                <h4>Alojamientos Arrendados</h4>
+                <div class="stat-value"><c:out value="${propiedadesArrendadas}"/></div>
+            </div>
+            <div class="stat-card purple">
+                <h4>Universidades Activas</h4>
+                <div class="stat-value"><c:out value="${totalUniversidades}"/></div>
+            </div>
         </section>
 
         <section class="section-card">
