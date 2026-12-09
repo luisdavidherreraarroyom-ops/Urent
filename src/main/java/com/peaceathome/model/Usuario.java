@@ -7,6 +7,7 @@ public class Usuario {
     private String contrasena;
     private String rol;
     private String telefono;
+    private boolean activo = true;
 
     // Perfil de estudiante (pueden ser null para vendedor y administrador)
     private Integer idUniversidad;
@@ -50,4 +51,7 @@ public class Usuario {
 
     public Integer getSemestre() { return semestre; }
     public void setSemestre(Integer semestre) { this.semestre = semestre; }
+
+    public boolean isActivo() { return activo; }
+    public void setActivo(boolean activo) { this.activo = activo; }
 }
