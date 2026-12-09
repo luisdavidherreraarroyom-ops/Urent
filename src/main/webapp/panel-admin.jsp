@@ -165,6 +165,67 @@
                 </c:otherwise>
             </c:choose>
         </section>
+
+        <section class="section-card" style="margin-top: 1.5rem;">
+            <h3>Gestión de Usuarios</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <c:forEach var="u" items="${usuarios}">
+                        <tr>
+                            <td><c:out value="${u.idUsuario}"/></td>
+                            <td><c:out value="${u.nombre}"/></td>
+                            <td><c:out value="${u.correo}"/></td>
+                            <td>
+                                <form method="post" action="panelAdmin" style="display:flex; gap:6px; align-items:center;">
+                                    <input type="hidden" name="idUsuario" value="${u.idUsuario}">
+                                    <input type="hidden" name="accion" value="cambiarRol">
+                                    <select name="nuevoRol" style="padding:4px 6px; border-radius:4px;">
+                                        <option value="estudiante" ${u.rol eq 'estudiante' ? 'selected' : ''}>Estudiante</option>
+                                        <option value="vendedor" ${u.rol eq 'vendedor' ? 'selected' : ''}>Vendedor</option>
+                                        <option value="administrador" ${u.rol eq 'administrador' ? 'selected' : ''}>Administrador</option>
+                                    </select>
+                                    <button type="submit" class="btn-sm btn-ver">Guardar</button>
+                                </form>
+                            </td>
+                            <td>
+                                <span class="badge ${u.activo ? 'badge-disponible' : 'badge-retirado'}">
+                                    ${u.activo ? 'Activo' : 'Inactivo'}
+                                </span>
+                            </td>
+                            <td>
+                                <c:choose>
+                                    <c:when test="${u.activo}">
+                                        <form method="post" action="panelAdmin" style="display:inline;">
+                                            <input type="hidden" name="idUsuario" value="${u.idUsuario}">
+                                            <input type="hidden" name="accion" value="desactivarUsuario">
+                                            <button type="submit" class="btn-sm btn-retirar">Desactivar</button>
+                                        </form>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <form method="post" action="panelAdmin" style="display:inline;">
+                                            <input type="hidden" name="idUsuario" value="${u.idUsuario}">
+                                            <input type="hidden" name="accion" value="activarUsuario">
+                                            <button type="submit" class="btn-sm btn-activar">Activar</button>
+                                        </form>
+                                    </c:otherwise>
+                                </c:choose>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                </tbody>
+            </table>
+        </section>
+
     </main>
 
 </body>

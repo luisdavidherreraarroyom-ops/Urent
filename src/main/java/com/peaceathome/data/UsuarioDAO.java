@@ -1,11 +1,14 @@
 package com.peaceathome.data;
 
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -55,7 +58,7 @@ public class UsuarioDAO {
             return null;
         }
 
-        String sql = "SELECT id_usuario, nombre, correo, contrasena, rol, telefono "
+        String sql = "SELECT id_usuario, nombre, correo, contrasena, rol, telefono, activo "
                    + "FROM dbo.Usuario WHERE correo = ?";
 
         try (Connection con = Conexion.conectar()) {
@@ -82,6 +85,9 @@ public class UsuarioDAO {
                         }
 
                         if (coincide) {
+                            if (!rs.getBoolean("activo")) {                                                 
+                                return null;
+                        }
                             Usuario u = new Usuario();
                             u.setIdUsuario(rs.getInt("id_usuario"));
                             u.setNombre(rs.getString("nombre"));
@@ -316,5 +322,77 @@ public class UsuarioDAO {
         }
         return 0;
     } 
+
+                /**
+ * Lista todos los usuarios registrados (para administración).
+ */
+public List<Usuario> listarTodos() {
+    List<Usuario> lista = new ArrayList<>();
+    String sql = "SELECT id_usuario, nombre, correo, rol, telefono, activo "
+               + "FROM dbo.Usuario ORDER BY id_usuario DESC";
+
+    try (Connection con = Conexion.conectar()) {
+        if (con == null) return lista;
+        try (PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Usuario u = new Usuario();
+                u.setIdUsuario(rs.getInt("id_usuario"));
+                u.setNombre(rs.getString("nombre"));
+                u.setCorreo(rs.getString("correo"));
+                u.setRol(rs.getString("rol"));
+                u.setTelefono(rs.getString("telefono"));
+                u.setActivo(rs.getBoolean("activo"));
+                lista.add(u);
+            }
+        }
+    } catch (SQLException e) {
+        System.err.println("❌ Error al listar usuarios.");
+        e.printStackTrace();
+    }
+    return lista;
+}
+
+/**
+ * Cambia el rol de un usuario (estudiante, vendedor, administrador).
+ */
+public boolean actualizarRol(int idUsuario, String nuevoRol) {
+    String sql = "UPDATE dbo.Usuario SET rol = ? WHERE id_usuario = ?";
+
+    try (Connection con = Conexion.conectar()) {
+        if (con == null) return false;
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, nuevoRol);
+            ps.setInt(2, idUsuario);
+            return ps.executeUpdate() > 0;
+        }
+    } catch (SQLException e) {
+        System.err.println("❌ Error al actualizar rol de usuario.");
+        e.printStackTrace();
+    }
+    return false;
+}
+
+/**
+ * Activa o desactiva la cuenta de un usuario.
+ */
+public boolean actualizarEstadoActivo(int idUsuario, boolean activo) {
+    String sql = "UPDATE dbo.Usuario SET activo = ? WHERE id_usuario = ?";
+
+    try (Connection con = Conexion.conectar()) {
+        if (con == null) return false;
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setBoolean(1, activo);
+            ps.setInt(2, idUsuario);
+            return ps.executeUpdate() > 0;
+        }
+    } catch (SQLException e) {
+        System.err.println("❌ Error al cambiar estado del usuario.");
+        e.printStackTrace();
+    }
+    return false;
+}  
+
+
 
 }
