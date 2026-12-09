@@ -1,25 +1,13 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="com.peaceathome.model.RespuestaConvivencia" %>
-<%@ page import="java.util.Map" %>
-<%
-
-
-    if (session == null || session.getAttribute("usuarioId") == null) {
-        response.sendRedirect("index.html");
-        return;
-    }
-    String nombreUsuario = (String) session.getAttribute("nombre");
-    RespuestaConvivencia actual = (RespuestaConvivencia) request.getAttribute("respuestaActual");
-    Map<String, Integer> afinidades = (Map<String, Integer>) request.getAttribute("afinidades");
-    String mensaje = (String) request.getAttribute("mensaje");
-    String error = (String) request.getAttribute("error");
-
-    int v1 = (actual != null) ? actual.getP1Horarios() : 3;
-    int v2 = (actual != null) ? actual.getP2Orden() : 3;
-    int v3 = (actual != null) ? actual.getP3Visitas() : 3;
-    int v4 = (actual != null) ? actual.getP4Mascotas() : 3;
-    int v5 = (actual != null) ? actual.getP5Fumar() : 3;
-%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:if test="${empty sessionScope.usuarioId}">
+    <c:redirect url="index.html"/>
+</c:if>
+<c:set var="v1" value="${not empty respuestaActual ? respuestaActual.p1Horarios : 3}"/>
+<c:set var="v2" value="${not empty respuestaActual ? respuestaActual.p2Orden : 3}"/>
+<c:set var="v3" value="${not empty respuestaActual ? respuestaActual.p3Visitas : 3}"/>
+<c:set var="v4" value="${not empty respuestaActual ? respuestaActual.p4Mascotas : 3}"/>
+<c:set var="v5" value="${not empty respuestaActual ? respuestaActual.p5Fumar : 3}"/>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -94,13 +82,13 @@
             background: #2f5d46; color: #8be9b4; padding: 3px 10px; border-radius: 999px; font-size: 0.85rem;
         }
         .bar-bg { width: 100%; height: 8px; background: #191816; border-radius: 999px; overflow: hidden; }
-        .bar-fill { height: 100%; background: #4ea878; border-radius: 999px; }
+        .bar-fill { height: 100%; background: #4ea878; border-radius: 999px; width: var(--pct, 0%); }
     </style>
 </head>
 <body>
 
 <div class="navbar">
-    <h1>Urent · Test de Convivencia (<%= (nombreUsuario != null) ? nombreUsuario : "Estudiante" %>)</h1>
+    <h1>Urent · Test de Convivencia (<c:out value="${not empty sessionScope.nombre ? sessionScope.nombre : (not empty sessionScope.usuario ? sessionScope.usuario : 'Estudiante')}"/>)</h1>
     <a href="dashboard.jsp">Volver al inicio</a>
 </div>
 
@@ -109,24 +97,24 @@
         <h2>Perfil de Hábitos de Convivencia</h2>
         <p class="subtitle">Responde estas 5 preguntas en escala de 1 a 5 para calcular tu compatibilidad con otros estudiantes universitarios.</p>
 
-        <% if (mensaje != null) { %>
-            <div class="alert-ok"><%= mensaje %></div>
-        <% } %>
-        <% if (error != null) { %>
-            <div class="alert-err"><%= error %></div>
-        <% } %>
+        <c:if test="${not empty mensaje}">
+            <div class="alert-ok"><c:out value="${mensaje}"/></div>
+        </c:if>
+        <c:if test="${not empty error}">
+            <div class="alert-err"><c:out value="${error}"/></div>
+        </c:if>
 
         <form action="test-convivencia" method="post">
             <div class="question">
                 <label>1. Horarios de sueño y estudio</label>
                 <div class="scale-hint"><span>1: Muy madrugador / silencio temprano</span><span>5: Muy nocturno</span></div>
                 <div class="radio-group">
-                    <% for (int i = 1; i <= 5; i++) { %>
+                    <c:forEach var="i" begin="1" end="5">
                         <label class="radio-option">
-                            <input type="radio" name="p1_horarios" value="<%= i %>" <%= (v1 == i) ? "checked" : "" %> required>
-                            <span><%= i %></span>
+                            <input type="radio" name="p1_horarios" value="${i}" ${v1 == i ? 'checked' : ''} required>
+                            <span><c:out value="${i}"/></span>
                         </label>
-                    <% } %>
+                    </c:forEach>
                 </div>
             </div>
 
@@ -134,12 +122,12 @@
                 <label>2. Nivel de orden y limpieza en zonas comunes</label>
                 <div class="scale-hint"><span>1: Relajado</span><span>5: Muy estricto y organizado</span></div>
                 <div class="radio-group">
-                    <% for (int i = 1; i <= 5; i++) { %>
+                    <c:forEach var="i" begin="1" end="5">
                         <label class="radio-option">
-                            <input type="radio" name="p2_orden" value="<%= i %>" <%= (v2 == i) ? "checked" : "" %> required>
-                            <span><%= i %></span>
+                            <input type="radio" name="p2_orden" value="${i}" ${v2 == i ? 'checked' : ''} required>
+                            <span><c:out value="${i}"/></span>
                         </label>
-                    <% } %>
+                    </c:forEach>
                 </div>
             </div>
 
@@ -147,12 +135,12 @@
                 <label>3. Frecuencia de visitas y reuniones en el alojamiento</label>
                 <div class="scale-hint"><span>1: Prefiero privacidad total</span><span>5: Me gusta recibir visitas</span></div>
                 <div class="radio-group">
-                    <% for (int i = 1; i <= 5; i++) { %>
+                    <c:forEach var="i" begin="1" end="5">
                         <label class="radio-option">
-                            <input type="radio" name="p3_visitas" value="<%= i %>" <%= (v3 == i) ? "checked" : "" %> required>
-                            <span><%= i %></span>
+                            <input type="radio" name="p3_visitas" value="${i}" ${v3 == i ? 'checked' : ''} required>
+                            <span><c:out value="${i}"/></span>
                         </label>
-                    <% } %>
+                    </c:forEach>
                 </div>
             </div>
 
@@ -160,12 +148,12 @@
                 <label>4. Convivencia con mascotas</label>
                 <div class="scale-hint"><span>1: No convivo con mascotas</span><span>5: Me encantan / tengo mascota</span></div>
                 <div class="radio-group">
-                    <% for (int i = 1; i <= 5; i++) { %>
+                    <c:forEach var="i" begin="1" end="5">
                         <label class="radio-option">
-                            <input type="radio" name="p4_mascotas" value="<%= i %>" <%= (v4 == i) ? "checked" : "" %> required>
-                            <span><%= i %></span>
+                            <input type="radio" name="p4_mascotas" value="${i}" ${v4 == i ? 'checked' : ''} required>
+                            <span><c:out value="${i}"/></span>
                         </label>
-                    <% } %>
+                    </c:forEach>
                 </div>
             </div>
 
@@ -173,12 +161,12 @@
                 <label>5. Tolerancia al cigarrillo o vapeo</label>
                 <div class="scale-hint"><span>1: Espacio 100% libre de humo</span><span>5: Sin inconveniente</span></div>
                 <div class="radio-group">
-                    <% for (int i = 1; i <= 5; i++) { %>
+                    <c:forEach var="i" begin="1" end="5">
                         <label class="radio-option">
-                            <input type="radio" name="p5_fumar" value="<%= i %>" <%= (v5 == i) ? "checked" : "" %> required>
-                            <span><%= i %></span>
+                            <input type="radio" name="p5_fumar" value="${i}" ${v5 == i ? 'checked' : ''} required>
+                            <span><c:out value="${i}"/></span>
                         </label>
-                    <% } %>
+                    </c:forEach>
                 </div>
             </div>
 
@@ -190,25 +178,27 @@
         <h2>Compatibilidad con Compañeros</h2>
         <p class="subtitle">Porcentaje estimado según la cercanía de tus respuestas frente a otros estudiantes registrados.</p>
 
-        <% if (actual == null) { %>
-            <p class="subtitle">Completa y guarda tu test a la izquierda para calcular tu porcentaje de compatibilidad.</p>
-        <% } else if (afinidades == null || afinidades.isEmpty()) { %>
-            <p class="subtitle">Aún no hay otros estudiantes con el test respondido para comparar. Prueba iniciar sesión con otro usuario de prueba y responde el test para ver el porcentaje.</p>
-        <% } else {
-            for (Map.Entry<String, Integer> entry : afinidades.entrySet()) {
-                int pct = entry.getValue();
-        %>
-            <div class="match-item">
-                <div class="match-header">
-                    <span><%= entry.getKey() %></span>
-                    <span class="badge"><%= pct %>% afín</span>
-                </div>
-                <div class="bar-bg">
-                    <div class="bar-fill" style="width: <%= pct %>%;"></div>
-                </div>
-            </div>
-        <%  }
-        } %>
+        <c:choose>
+            <c:when test="${empty respuestaActual}">
+                <p class="subtitle">Completa y guarda tu test a la izquierda para calcular tu porcentaje de compatibilidad.</p>
+            </c:when>
+            <c:when test="${empty afinidades}">
+                <p class="subtitle">Aún no hay otros estudiantes con el test respondido para comparar. Prueba iniciar sesión con otro usuario de prueba y responde el test para ver el porcentaje.</p>
+            </c:when>
+            <c:otherwise>
+                <c:forEach var="entry" items="${afinidades}">
+                    <div class="match-item">
+                        <div class="match-header">
+                            <span><c:out value="${entry.key}"/></span>
+                            <span class="badge"><c:out value="${entry.value}"/>% afín</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="--pct: ${entry.value}%;"></div>
+                        </div>
+                    </div>
+                </c:forEach>
+            </c:otherwise>
+        </c:choose>
     </div>
 </div>
 
