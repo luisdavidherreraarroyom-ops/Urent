@@ -226,6 +226,87 @@
             </table>
         </section>
 
+            <section class="section-card" style="margin-top: 1.5rem;">
+            <h3>Gestión de Universidades y Dominios Institucionales</h3>
+
+            <form method="post" action="panelAdmin" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:1.25rem; align-items:flex-end;">
+                <input type="hidden" name="accion" value="crearUniversidad">
+                <div>
+                    <label style="display:block; font-size:0.8rem; color:#666; margin-bottom:4px;">Nombre de la Institución</label>
+                    <input type="text" name="nombreUniversidad" maxlength="120" required placeholder="Ej: Politécnico Colombiano JIC"
+                           style="padding:6px 10px; border:1px solid #ccc; border-radius:5px; min-width:230px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.8rem; color:#666; margin-bottom:4px;">Ciudad</label>
+                    <input type="text" name="ciudadUniversidad" maxlength="80" required value="Medellín"
+                           style="padding:6px 10px; border:1px solid #ccc; border-radius:5px; min-width:140px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.8rem; color:#666; margin-bottom:4px;">Dominio Correo (sin @)</label>
+                    <input type="text" name="dominioCorreo" maxlength="80" required placeholder="ej: elpoli.edu.co"
+                           style="padding:6px 10px; border:1px solid #ccc; border-radius:5px; min-width:170px;">
+                </div>
+                <button type="submit" class="btn-sm btn-activar" style="padding:7px 14px;">+ Agregar Universidad</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Institución / Ciudad / Dominio</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <c:forEach var="uni" items="${universidades}">
+                        <tr>
+                            <td><c:out value="${uni.idUniversidad}"/></td>
+                            <td>
+                                <form method="post" action="panelAdmin" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                                    <input type="hidden" name="accion" value="editarUniversidad">
+                                    <input type="hidden" name="idUniversidad" value="${uni.idUniversidad}">
+                                    <input type="text" name="nombreUniversidad" maxlength="120" required
+                                           value="<c:out value='${uni.nombre}'/>"
+                                           style="padding:4px 8px; border:1px solid #ccc; border-radius:4px; min-width:210px;">
+                                    <input type="text" name="ciudadUniversidad" maxlength="80" required
+                                           value="<c:out value='${uni.ciudad}'/>"
+                                           style="padding:4px 8px; border:1px solid #ccc; border-radius:4px; width:120px;">
+                                    <input type="text" name="dominioCorreo" maxlength="80" required
+                                           value="<c:out value='${uni.dominioCorreo}'/>"
+                                           style="padding:4px 8px; border:1px solid #ccc; border-radius:4px; width:150px;">
+                                    <button type="submit" class="btn-sm btn-ver">Guardar</button>
+                                </form>
+                            </td>
+                            <td>
+                                <span class="badge ${uni.activa ? 'badge-disponible' : 'badge-retirado'}">
+                                    ${uni.activa ? 'Activa' : 'Inactiva'}
+                                </span>
+                            </td>
+                            <td>
+                                <c:choose>
+                                    <c:when test="${uni.activa}">
+                                        <form method="post" action="panelAdmin" style="display:inline;">
+                                            <input type="hidden" name="accion" value="desactivarUniversidad">
+                                            <input type="hidden" name="idUniversidad" value="${uni.idUniversidad}">
+                                            <button type="submit" class="btn-sm btn-retirar">Desactivar</button>
+                                        </form>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <form method="post" action="panelAdmin" style="display:inline;">
+                                            <input type="hidden" name="accion" value="activarUniversidad">
+                                            <input type="hidden" name="idUniversidad" value="${uni.idUniversidad}">
+                                            <button type="submit" class="btn-sm btn-activar">Activar</button>
+                                        </form>
+                                    </c:otherwise>
+                                </c:choose>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                </tbody>
+            </table>
+        </section>
+
     </main>
 
 </body>

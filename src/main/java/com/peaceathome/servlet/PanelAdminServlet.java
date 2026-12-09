@@ -14,6 +14,7 @@ import com.peaceathome.data.PropiedadDAO;
 import com.peaceathome.data.UniversidadDAO;
 import com.peaceathome.data.UsuarioDAO;
 import com.peaceathome.model.Propiedad;
+import com.peaceathome.model.Universidad;
 
 @WebServlet("/panelAdmin")
 public class PanelAdminServlet extends HttpServlet {
@@ -39,6 +40,8 @@ public class PanelAdminServlet extends HttpServlet {
         request.setAttribute("propiedadesArrendadas", propiedadDAO.contarPorEstado("Arrendado"));
         request.setAttribute("totalUniversidades", universidadDAO.contarActivas());
         request.setAttribute("usuarios", usuarioDAO.listarTodos());
+        request.setAttribute("universidades", universidadDAO.listarTodas());
+
         request.getRequestDispatcher("/panel-admin.jsp").forward(request, response);
     }
 
@@ -86,6 +89,33 @@ public class PanelAdminServlet extends HttpServlet {
             } else if ("activarUsuario".equals(accion)) {
                 int idUsuario = Integer.parseInt(idUsuarioStr.trim());
                 exito = usuarioDAO.actualizarEstadoActivo(idUsuario, true);
+            } else if ("crearUniversidad".equals(accion)) {
+                String nombreUni = request.getParameter("nombreUniversidad");
+                String ciudadUni = request.getParameter("ciudadUniversidad");
+                String dominioUni = request.getParameter("dominioCorreo");
+                if (nombreUni != null && !nombreUni.isBlank()
+                        && ciudadUni != null && !ciudadUni.isBlank()
+                        && dominioUni != null && !dominioUni.isBlank()) {
+                    Universidad nuevaUni = new Universidad(0, nombreUni, ciudadUni, dominioUni);
+                    exito = universidadDAO.insertar(nuevaUni);
+                }
+            } else if ("editarUniversidad".equals(accion)) {
+                int idUni = Integer.parseInt(request.getParameter("idUniversidad").trim());
+                String nombreUni = request.getParameter("nombreUniversidad");
+                String ciudadUni = request.getParameter("ciudadUniversidad");
+                String dominioUni = request.getParameter("dominioCorreo");
+                if (nombreUni != null && !nombreUni.isBlank()
+                        && ciudadUni != null && !ciudadUni.isBlank()
+                        && dominioUni != null && !dominioUni.isBlank()) {
+                    Universidad editada = new Universidad(idUni, nombreUni, ciudadUni, dominioUni);
+                    exito = universidadDAO.actualizar(editada);
+                }
+            } else if ("desactivarUniversidad".equals(accion)) {
+                int idUni = Integer.parseInt(request.getParameter("idUniversidad").trim());
+                exito = universidadDAO.actualizarEstadoActiva(idUni, false);
+            } else if ("activarUniversidad".equals(accion)) {
+                int idUni = Integer.parseInt(request.getParameter("idUniversidad").trim());
+                exito = universidadDAO.actualizarEstadoActiva(idUni, true);
             }
 
             if (exito) {

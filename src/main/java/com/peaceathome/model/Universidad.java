@@ -5,6 +5,7 @@ public class Universidad {
     private String nombre;
     private String ciudad;
     private String dominioCorreo;
+    private boolean activa = true;
 
     public Universidad() {}
 
@@ -26,4 +27,7 @@ public class Universidad {
 
     public String getDominioCorreo() { return dominioCorreo; }
     public void setDominioCorreo(String dominioCorreo) { this.dominioCorreo = dominioCorreo; }
+
+    public boolean isActiva() { return activa; }
+    public void setActiva(boolean activa) { this.activa = activa; }
 }
