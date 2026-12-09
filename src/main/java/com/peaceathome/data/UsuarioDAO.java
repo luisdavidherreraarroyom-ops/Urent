@@ -1,15 +1,16 @@
 package com.peaceathome.data;
 
-import com.peaceathome.conexion.Conexion;
-import com.peaceathome.model.Usuario;
-import org.mindrot.jbcrypt.BCrypt;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+
+import org.mindrot.jbcrypt.BCrypt;
+
+import com.peaceathome.conexion.Conexion;
+import com.peaceathome.model.Usuario;
 
 public class UsuarioDAO {
 
@@ -212,4 +213,87 @@ public class UsuarioDAO {
 
         return false;
     }
+
+
+    /**
+     * Consulta los datos completos de un usuario por su ID (incluyendo perfil académico).
+     */
+    public Usuario buscarPorId(int idUsuario) {
+        String sql = "SELECT id_usuario, nombre, correo, rol, telefono, id_universidad, carrera, semestre "
+                   + "FROM dbo.Usuario WHERE id_usuario = ?";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return null;
+
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setInt(1, idUsuario);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        Usuario u = new Usuario();
+                        u.setIdUsuario(rs.getInt("id_usuario"));
+                        u.setNombre(rs.getString("nombre"));
+                        u.setCorreo(rs.getString("correo"));
+                        u.setRol(rs.getString("rol"));
+                        u.setTelefono(rs.getString("telefono"));
+
+                        int idUni = rs.getInt("id_universidad");
+                        if (!rs.wasNull()) u.setIdUniversidad(idUni);
+
+                        u.setCarrera(rs.getString("carrera"));
+
+                        int sem = rs.getInt("semestre");
+                        if (!rs.wasNull()) u.setSemestre(sem);
+
+                        return u;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al consultar usuario por ID.");
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    /**
+     * Actualiza el perfil académico y teléfono del estudiante.
+     */
+    public boolean actualizarPerfilEstudiante(int idUsuario, String telefono, Integer idUniversidad, String carrera, Integer semestre) {
+        String sql = "UPDATE dbo.Usuario SET telefono = ?, id_universidad = ?, carrera = ?, semestre = ? "
+                   + "WHERE id_usuario = ?";
+
+        try (Connection con = Conexion.conectar()) {
+            if (con == null) return false;
+
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, telefono);
+
+                if (idUniversidad != null) {
+                    ps.setInt(2, idUniversidad);
+                } else {
+                    ps.setNull(2, Types.INTEGER);
+                }
+
+                if (carrera != null && !carrera.isBlank()) {
+                    ps.setString(3, carrera.trim());
+                } else {
+                    ps.setNull(3, Types.VARCHAR);
+                }
+
+                if (semestre != null) {
+                    ps.setInt(4, semestre);
+                } else {
+                    ps.setNull(4, Types.TINYINT);
+                }
+
+                ps.setInt(5, idUsuario);
+                return ps.executeUpdate() > 0;
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error al actualizar el perfil del estudiante.");
+            e.printStackTrace();
+        }
+        return false;
+    }
+
 }

@@ -115,6 +115,7 @@
         <h1>Urent - Panel Estudiante</h1>
         <div class="user-nav">
             <span class="user-email"><c:out value="${sessionScope.usuario}"/></span>
+            <a href="perfil" class="btn-test" style="background-color: #007bff;">Mi Perfil</a>
             <a href="test-convivencia" class="btn-test">Test de Convivencia</a>
             <a href="logout" class="btn-logout">Cerrar Sesión</a>
         </div>
