@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Urent - Panel de propietario</title>
+    <title>Urent - Panel de Arrendatario</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: center; flex-direction: column; }
         .card { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 900px; margin-bottom: 20px; }
@@ -33,7 +33,7 @@
 <body>
 
     <div class="card" style="max-width: 500px; text-align: center;">
-        <h2>Panel de propietario</h2>
+        <h2>Panel de Arrendatario</h2>
         <p>Bienvenido, gestiona tus alojamientos universitarios aquí.</p>
 
         <c:if test="${param.exito eq 'publicado'}">
