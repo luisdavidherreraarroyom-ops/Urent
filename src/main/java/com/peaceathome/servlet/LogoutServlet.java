@@ -10,6 +10,7 @@ import javax.servlet.http.HttpSession;
 
 @WebServlet("/logout")
 public class LogoutServlet extends HttpServlet {
+    
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
@@ -20,5 +21,11 @@ public class LogoutServlet extends HttpServlet {
         }
         
         response.sendRedirect("index.html");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        doGet(request, response); // Delega las peticiones POST al método doGet
     }
 }
